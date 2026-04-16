@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benz General Contracting LLC | Abu Dhabi, UAE</title>
+<meta name="description" content="Benz General Contracting LLC — Leading construction company in Abu Dhabi, UAE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Barlow',sans-serif;color:#222;overflow-x:hidden;background:#fff;}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:rgba(18,18,18,.97);backdrop-filter:blur(10px);transition:height .3s;}
+.logo{text-decoration:none;display:flex;align-items:center;}
+.logo img{height:48px;filter:brightness(0) invert(1);}
+.nl{display:flex;gap:32px;list-style:none;align-items:center;}
+.nl a{text-decoration:none;color:rgba(255,255,255,.6);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:500;transition:color .2s;}
+.nl a:hover,.nl a.on{color:#fff;}
+.ncta{background:#fff;color:#111;padding:9px 24px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;text-decoration:none;transition:background .2s;white-space:nowrap;}
+.ncta:hover{background:#ddd;}
+.hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:2px;}
+.hbg span{display:block;width:24px;height:2px;background:#fff;transition:all .3s;}
+.hbg.on span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hbg.on span:nth-child(2){opacity:0;}
+.hbg.on span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.mn{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(18,18,18,.98);z-index:998;padding:20px 5vw 28px;}
+.mn.on{display:block;}
+.mn a{display:block;color:#fff;text-decoration:none;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+/* HERO */
+.hero{position:relative;height:100vh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end;}
+.hbg2{position:absolute;inset:0;background:url('images/hero_skyline.jpg') center 30%/cover no-repeat;filter:brightness(.5);}
+.hgr{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8) 0%,rgba(0,0,0,.05) 65%,transparent 100%);}
+.hc{position:relative;z-index:2;padding:0 5vw 9vh;max-width:1300px;width:100%;margin:0 auto;}
+.htag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:14px;}
+.hh{font-family:'Bebas Neue',sans-serif;font-size:clamp(62px,10vw,130px);line-height:.88;color:#fff;letter-spacing:2px;margin-bottom:22px;}
+.hs{font-size:clamp(14px,1.5vw,17px);color:rgba(255,255,255,.55);max-width:480px;line-height:1.75;margin-bottom:36px;font-weight:300;}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap;}
+.bw{display:inline-block;background:#fff;color:#111;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:13px 30px;transition:background .2s;}
+.bw:hover{background:#e0e0e0;}
+.bo{display:inline-block;background:transparent;color:#fff;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;padding:13px 30px;border:1px solid rgba(255,255,255,.35);transition:all .2s;}
+.bo:hover{border-color:#fff;}
+.hst{position:absolute;right:5vw;bottom:9vh;text-align:right;}
+.hn{font-family:'Bebas Neue',sans-serif;font-size:38px;color:#fff;line-height:1;margin-bottom:4px;}
+.hl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35);}
+.hst>div{margin-bottom:18px;}
+/* WHO WE ARE - dark bg with skyline image right */
+.who{background:#1c1c1c;padding:90px 5vw;}
+.who-in{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.slb{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:12px;}
+.slbd{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#aaa;margin-bottom:12px;}
+.h2w{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,66px);line-height:.92;color:#fff;letter-spacing:1px;margin-bottom:24px;}
+.h2d{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,66px);line-height:.92;color:#1c1c1c;letter-spacing:1px;margin-bottom:24px;}
+.pw{font-size:15px;color:rgba(255,255,255,.45);line-height:1.8;margin-bottom:14px;font-weight:300;}
+.pd{font-size:15px;color:#555;line-height:1.8;margin-bottom:14px;font-weight:300;}
+.lk{display:inline-block;color:#fff;text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:500;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:2px;margin-top:10px;transition:border-color .2s;}
+.lk:hover{border-color:#fff;}
+.who-img{position:relative;aspect-ratio:4/5;overflow:hidden;}
+.who-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s;}
+.who-img:hover img{transform:scale(1.04);}
+.who-cap{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.65);padding:14px 18px;}
+.who-cap .n{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff;line-height:1;}
+.who-cap .l{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:3px;}
+/* THINK DESIGN BUILD */
+.tdb{background:#141414;padding:90px 5vw;}
+.tdb-in{max-width:1300px;margin:0 auto;}
+.tdb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:52px;}
+.tcard{background:#1c1c1c;padding:44px 32px;border-top:2px solid transparent;transition:border-color .3s;}
+.tcard:hover{border-color:#fff;}
+.tico{width:54px;height:54px;margin-bottom:24px;opacity:.6;}
+.tttl{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;color:#fff;margin-bottom:14px;}
+.ttxt{font-size:14px;color:rgba(255,255,255,.38);line-height:1.75;font-weight:300;}
+/* STATS */
+.stats{background:#fff;border-top:1px solid #eee;border-bottom:1px solid #eee;padding:50px 5vw;}
+.stats-in{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);}
+.st{text-align:center;padding:0 20px;border-right:1px solid #eee;}
+.st:last-child{border-right:none;}
+.stn{font-family:'Bebas Neue',sans-serif;font-size:52px;color:#1c1c1c;line-height:1;}
+.stl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#999;margin-top:6px;}
+/* SERVICES */
+.svc{background:#f4f3f0;padding:90px 5vw;}
+.svc-in{max-width:1300px;margin:0 auto;}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:52px;}
+.sc{background:#fff;padding:36px 26px;border-bottom:3px solid transparent;transition:border-color .3s;}
+.sc:hover{border-color:#1c1c1c;}
+.scn{font-family:'Bebas Neue',sans-serif;font-size:46px;color:#eee;line-height:1;margin-bottom:16px;}
+.sci{width:40px;height:40px;margin-bottom:14px;color:#1c1c1c;}
+.scnm{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.5px;color:#1c1c1c;margin-bottom:8px;}
+.sctx{font-size:13px;color:#888;line-height:1.7;}
+/* PROJECTS */
+.proj{background:#1c1c1c;padding:90px 5vw;}
+.proj-in{max-width:1300px;margin:0 auto;}
+.proj-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:44px;flex-wrap:wrap;gap:16px;}
+.pgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;grid-template-rows:auto auto;gap:3px;}
+.pt{position:relative;overflow:hidden;background:#333;}
+.pt:first-child{grid-row:span 2;}
+.pt img{width:100%;height:100%;min-height:230px;object-fit:cover;filter:brightness(.72);transition:all .5s;display:block;}
+.pt:hover img{filter:brightness(.88);transform:scale(1.03);}
+.pi{position:absolute;bottom:0;left:0;right:0;padding:14px 16px;background:linear-gradient(to top,rgba(0,0,0,.88),transparent);}
+.pc{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:4px;}
+.pn{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.5px;color:#fff;}
+.pv{font-size:12px;color:rgba(255,255,255,.38);margin-top:2px;}
+/* CONTACT */
+.ct{background:#141414;padding:90px 5vw;text-align:center;}
+.ct-in{max-width:600px;margin:0 auto;}
+.cth{font-family:'Bebas Neue',sans-serif;font-size:clamp(46px,7vw,86px);color:#fff;letter-spacing:2px;line-height:.9;margin-bottom:18px;}
+.cts{font-size:15px;color:rgba(255,255,255,.38);margin-bottom:40px;line-height:1.7;font-weight:300;}
+.ctls{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:36px;}
+.cl{display:flex;align-items:center;gap:8px;text-decoration:none;color:rgba(255,255,255,.5);font-size:14px;transition:color .2s;}
+.cl:hover{color:#fff;}
+.ctad{font-size:12px;color:rgba(255,255,255,.22);margin-top:24px;line-height:1.7;}
+/* FOOTER */
+footer{background:#0f0f0f;padding:28px 5vw;border-top:1px solid rgba(255,255,255,.05);}
+.fi{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+.fl img{height:28px;filter:brightness(0) invert(1);opacity:.3;}
+.fc{font-size:11px;color:rgba(255,255,255,.2);}
+.fn{display:flex;gap:20px;list-style:none;}
+.fn a{text-decoration:none;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2);transition:color .2s;}
+.fn a:hover{color:rgba(255,255,255,.6);}
+/* REVEAL */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
+.rv.in{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.08s;}.d2{transition-delay:.16s;}.d3{transition-delay:.24s;}.d4{transition-delay:.32s;}
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .svc-grid{grid-template-columns:1fr 1fr;}
+  .pgrid{grid-template-columns:1fr 1fr;}.pt:first-child{grid-row:span 1;}
+  .stats-in{grid-template-columns:1fr 1fr;}
+  .st{padding:20px;border-bottom:1px solid #eee;}
+  .hst{display:none;}.who-in{grid-template-columns:1fr;gap:48px;}
+  .tdb-grid{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+  nav{padding:0 4vw;}.nl,.ncta{display:none;}.hbg{display:flex;}
+  .svc-grid,.pgrid{grid-template-columns:1fr;}
+  .who,.tdb,.proj,.svc,.ct{padding:64px 4vw;}
+  .hbtns{flex-direction:column;align-items:flex-start;}
+}
+@media(max-width:480px){.stats-in{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<nav id="nb">
+  <a href="index.html" class="logo"><img src="images/logo.svg" alt="Benz General Contracting" onerror="this.src='images/logo.png'"></a>
+  <ul class="nl">
+    <li><a href="index.html" class="on">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+  </ul>
+  <a href="#contact" class="ncta">Contact Us</a>
+  <button class="hbg" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mn" id="mn">
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="#contact">Contact Us</a>
+</div>
+
+<!-- HERO — Abu Dhabi dusk skyline, text bottom-left, matching PDF page 2 -->
+<section class="hero">
+  <div class="hbg2"></div><div class="hgr"></div>
+  <div class="hc">
+    <p class="htag">Abu Dhabi, UAE &nbsp;·&nbsp; An Engineering Subsidiary of SAAS Group</p>
+    <h1 class="hh">BUILDING<br>TOMORROW'S<br>SKYLINE</h1>
+    <p class="hs">A leading provider of high-quality construction and contracting services — delivering landmark projects across the UAE with an unwavering commitment to excellence.</p>
+    <div class="hbtns">
+      <a href="projects.html" class="bw">View Our Projects</a>
+      <a href="about.html" class="bo">Our Story</a>
+    </div>
+  </div>
+  <!-- Hero stats removed — not shown in PDF -->
+</section>
+
+<!-- WHO WE ARE -->
+<section class="who">
+  <div class="who-in">
+    <div class="rv">
+      <p class="slb">Who We Are</p>
+      <h2 class="h2w">TRUSTED<br>BUILDERS<br>OF THE UAE</h2>
+      <p class="pw">Benz General Contracting started as an engineering subsidiary of SAAS Group, a reputed name in the construction industry in the UAE. Our comprehensive range of services include warehouse contracting, interior design solutions, precast concrete works, and all types of building projects.</p>
+      <p class="pw">With extensive experience and an unwavering commitment to excellence, we have established ourselves as a trusted name in the industry — delivering projects of any scope or complexity.</p>
+      <a href="about.html" class="lk">Learn More →</a>
+    </div>
+    <div class="rv d2">
+      <div class="who-img">
+        <img src="images/hero_skyline.jpg" alt="Abu Dhabi Skyline">
+        <div class="who-cap"><div class="n">26+</div><div class="l">Years Combined Leadership Experience</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THINK DESIGN BUILD -->
+<section class="tdb">
+  <div class="tdb-in">
+    <p class="slb">Our Approach</p>
+    <h2 class="h2w" style="margin-bottom:0;">THINK. DESIGN. BUILD.</h2>
+    <div class="tdb-grid">
+      <div class="tcard rv">
+        <svg class="tico" viewBox="0 0 56 56" fill="none" stroke="white" stroke-width="1.2"><circle cx="28" cy="20" r="10"/><path d="M22 30c-6 2-10 7-10 12h32c0-5-4-10-10-12"/><line x1="28" x2="28" y1="10" y2="4"/><line x1="16" y1="16" x2="12" y2="12"/><line x1="40" y1="16" x2="44" y2="12"/></svg>
+        <div class="tttl">THINK</div>
+        <p class="ttxt">Benz General Contracting believes in carefully and methodically considering every aspect of a project. Taking the time to assess the individual requirements and dynamics of each project element ensures that Benz General Contracting focuses on surpassing client objectives. Effective management of the design process is the most critical factor in achieving a successful project outcome.</p>
+      </div>
+      <div class="tcard rv d1">
+        <svg class="tico" viewBox="0 0 56 56" fill="none" stroke="white" stroke-width="1.2"><rect x="8" y="6" width="32" height="28" rx="1"/><line x1="8" y1="18" x2="40" y2="18"/><line x1="20" y1="6" x2="20" y2="34"/><path d="M16 40l4 6 4-6"/><line x1="20" y1="34" x2="20" y2="46"/></svg>
+        <div class="tttl">DESIGN</div>
+        <p class="ttxt">Benz General Contracting ensures that the requirements of all stakeholders are met through the design process while creating an efficient and functional design.</p>
+      </div>
+      <div class="tcard rv d2">
+        <svg class="tico" viewBox="0 0 56 56" fill="none" stroke="white" stroke-width="1.2"><rect x="8" y="28" width="40" height="20" rx="1"/><path d="M4 28l24-20 24 20"/><rect x="20" y="36" width="16" height="12"/><line x1="28" y1="4" x2="28" y2="8"/><line x1="28" y1="28" x2="28" y2="36"/></svg>
+        <div class="tttl">BUILD</div>
+        <p class="ttxt">The build phase is the culmination of the thinking and design processes, bringing to life the vision behind the project while fulfilling the requirements of all stakeholders. Benz General Contracting approaches the build phase of every project with an unwavering commitment to delivering exceptional quality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="svc">
+  <div class="svc-in">
+    <p class="slbd rv">What We Do</p>
+    <h2 class="h2d rv">OUR SERVICES</h2>
+    <div class="svc-grid">
+      <div class="sc rv"><div class="scn">01</div>
+        <svg class="sci" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="18" width="32" height="18"/><path d="M2 18L20 6l18 12"/><rect x="14" y="26" width="12" height="10"/></svg>
+        <div class="scnm">BUILDING CONSTRUCTION</div><p class="sctx">High-rise residential, commercial, and mixed-use developments from foundation to handover.</p>
+      </div>
+      <div class="sc rv d1"><div class="scn">02</div>
+        <svg class="sci" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="12" width="36" height="24"/><path d="M2 20h36M12 12V6a2 2 0 014 0v6M24 12V6a2 2 0 014 0v6"/></svg>
+        <div class="scnm">WAREHOUSE CONTRACTING</div><p class="sctx">Industrial and logistics facilities built to international standards with functional precision.</p>
+      </div>
+      <div class="sc rv d2"><div class="scn">03</div>
+        <svg class="sci" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 36V10l16-6 16 6v26"/><path d="M14 36v-12h12v12"/><path d="M4 18h32"/></svg>
+        <div class="scnm">INTERIOR DESIGN</div><p class="sctx">Luxury interior transformation from concept through to immaculate finish and fitout.</p>
+      </div>
+      <div class="sc rv d3"><div class="scn">04</div>
+        <svg class="sci" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="28" height="28" rx="1"/><path d="M6 18h28M18 6v28M6 28h28"/></svg>
+        <div class="scnm">PRECAST CONCRETE</div><p class="sctx">Factory-quality precast elements engineered for speed, durability, and structural integrity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS PREVIEW -->
+<section class="proj">
+  <div class="proj-in">
+    <div class="proj-hd rv">
+      <div><p class="slb">Our Portfolio</p><h2 class="h2w" style="margin-bottom:0;">LANDMARK<br>PROJECTS</h2></div>
+      <a href="projects.html" class="bo">View All Projects</a>
+    </div>
+    <div class="pgrid">
+      <div class="pt rv"><img src="images/p_stregis_render.jpg" alt="The St. Regis Residences"><div class="pi"><p class="pc">New · Al Maryah Island, Abu Dhabi</p><p class="pn">THE ST. REGIS RESIDENCES</p><p class="pv">AED 700 Million · 33 Floors</p></div></div>
+      <div class="pt rv d1"><img src="images/p_reem11_render.jpg" alt="Reem Eleven"><div class="pi"><p class="pc">Active · Al Reem Island</p><p class="pn">REEM ELEVEN</p><p class="pv">AED 150 Million · 77%</p></div></div>
+      <div class="pt rv d2"><img src="images/p_saashills_render.jpg" alt="SAAS Hills"><div class="pi"><p class="pc">New · Dubai Science Park</p><p class="pn">SAAS HILLS</p><p class="pv">AED 500 Million</p></div></div>
+      <div class="pt rv d1"><img src="images/p_reem8_render.jpg" alt="Reem Eight"><div class="pi"><p class="pc">Active · Al Reem Island</p><p class="pn">REEM EIGHT</p><p class="pv">AED 100 Million · 80%</p></div></div>
+      <div class="pt rv d2"><img src="images/p_saasheights_render.jpg" alt="SAAS Heights"><div class="pi"><p class="pc">New · Al Reem Island</p><p class="pn">SAAS HEIGHTS</p><p class="pv">AED 500 Million</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="ct" id="contact">
+  <div class="ct-in">
+    <h2 class="cth">LET'S BUILD<br>TOGETHER</h2>
+    <p class="cts">Ready to start your next project? Our team in Abu Dhabi is ready to discuss your requirements.</p>
+    <div class="ctls">
+      <a href="tel:+97126733399" class="cl"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.23 2 2 0 012 .05h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>+971 2 673 3399</a>
+      <a href="mailto:info@benzcontracting.ae" class="cl"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>info@benzcontracting.ae</a>
+      <a href="https://www.benzcontracting.ae" class="cl"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>www.benzcontracting.ae</a>
+    </div>
+    <a href="mailto:info@benzcontracting.ae" class="bw">Send Us a Message</a>
+    <p class="ctad">1st Floor, Reem Nine Building, Al Reem Island, Abu Dhabi, United Arab Emirates</p>
+  </div>
+</section>
+<footer><div class="fi">
+  <div class="fl"><img src="images/logo.svg" alt="Benz" onerror="this.src='images/logo.png'"></div>
+  <span class="fc">© 2025 Benz General Contracting LLC. All rights reserved.</span>
+  <ul class="fn"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></footer>
+<script>
+var h=document.getElementById('hbg'),m=document.getElementById('mn');
+h.addEventListener('click',function(){this.classList.toggle('on');m.classList.toggle('on');});
+document.querySelectorAll('.mn a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('on');m.classList.remove('on');});});
+var ob=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in');});},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){ob.observe(el);});
+window.addEventListener('scroll',function(){document.getElementById('nb').style.height=window.scrollY>60?'56px':'70px';});
+</script>
+</body>
+</html>

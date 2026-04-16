@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | Benz General Contracting LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Barlow',sans-serif;color:#222;overflow-x:hidden;background:#fff;}
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:rgba(18,18,18,.97);backdrop-filter:blur(10px);transition:height .3s;}
+.logo{text-decoration:none;display:flex;align-items:center;}.logo img{height:48px;filter:brightness(0) invert(1);}
+.nl{display:flex;gap:32px;list-style:none;align-items:center;}
+.nl a{text-decoration:none;color:rgba(255,255,255,.6);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:500;transition:color .2s;}
+.nl a:hover,.nl a.on{color:#fff;}
+.ncta{background:#fff;color:#111;padding:9px 24px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;text-decoration:none;}
+.hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:2px;}
+.hbg span{display:block;width:24px;height:2px;background:#fff;transition:all .3s;}
+.hbg.on span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hbg.on span:nth-child(2){opacity:0;}
+.hbg.on span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.mn{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(18,18,18,.98);z-index:998;padding:20px 5vw 28px;}
+.mn.on{display:block;}
+.mn a{display:block;color:#fff;text-decoration:none;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+/* SECTION DIVIDER — full dark page with Benz logo watermark, PDF page 10 & 20 */
+.div-pg{padding-top:70px;min-height:420px;background:#181818;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.div-wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.div-wm img{width:55%;max-width:520px;opacity:.05;filter:brightness(0) invert(1);}
+.div-body{position:relative;z-index:2;text-align:center;}
+.div-lbl{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:12px;}
+.div-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(56px,9vw,110px);color:#fff;letter-spacing:3px;line-height:.9;}
+/* PROJECT LAYOUT — 50/50 split image left / details right, PDF pages 11,12,16 etc */
+.pp{display:grid;grid-template-columns:1fr 1fr;min-height:560px;}
+.pp.flip{direction:rtl;}.pp.flip>*{direction:ltr;}
+.pp-img{overflow:hidden;}
+.pp-img img{width:100%;height:100%;object-fit:cover;display:block;min-height:480px;transition:transform .7s;}
+.pp-img:hover img{transform:scale(1.03);}
+/* TWO photos layout (Reem Nine page 14 — two site photos side by side) */
+.pp-img2{overflow:hidden;display:grid;grid-template-columns:1fr 1fr;}
+.pp-img2 img{width:100%;height:100%;object-fit:cover;display:block;min-height:480px;}
+.pp-bd{padding:60px 5vw;display:flex;flex-direction:column;justify-content:center;background:#fff;}
+.pp-bdd{padding:60px 5vw;display:flex;flex-direction:column;justify-content:center;background:#f4f3f0;}
+.pp-loc{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#aaa;margin-bottom:14px;}
+.pp-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(46px,6vw,82px);line-height:.88;letter-spacing:1px;color:#1c1c1c;margin-bottom:20px;}
+.pp-desc{font-size:14px;color:#666;line-height:1.75;margin-bottom:22px;font-weight:300;}
+.pp-dets{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.pp-det{font-size:14px;color:#555;}
+.pp-det strong{color:#1c1c1c;font-weight:600;display:inline-block;min-width:100px;}
+.pp-val{display:inline-block;margin-top:14px;background:#1c1c1c;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;padding:8px 20px;}
+.pp-st{display:inline-block;margin-top:8px;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:5px 14px;border:1px solid currentColor;}
+.s-a{color:#2a7a2a;}.s-d{color:#999;}.s-n{color:#1c1c1c;}
+/* PROGRESS — image left, table right */
+.prog-sec{padding:0;}
+.prog-wrap{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;}
+.prog-img{overflow:hidden;}
+.prog-img img{width:100%;height:100%;object-fit:cover;display:block;min-height:480px;}
+.prog-data{padding:52px 5vw;background:#fff;}
+.prog-data-gr{padding:52px 5vw;background:#f4f3f0;}
+.prog-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,4vw,52px);color:#1c1c1c;letter-spacing:1px;line-height:.9;margin-bottom:24px;}
+.ptbl{width:100%;border-collapse:collapse;}
+.ptbl th{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#aaa;padding:9px 10px;text-align:left;border-bottom:2px solid #1c1c1c;}
+.ptbl td{padding:11px 10px;font-size:13px;border-bottom:1px solid #eee;color:#444;}
+.ptbl tr:last-child td{font-weight:700;border-top:2px solid #1c1c1c;border-bottom:none;font-size:15px;}
+.pct{font-family:'Bebas Neue',sans-serif;font-size:17px;}
+.g{color:#2a7a2a;}.a{color:#c8862a;}
+/* HIGHLIGHTS */
+.hl-sec{padding:60px 5vw;background:#f4f3f0;}
+.hl-sec-w{padding:60px 5vw;background:#fff;}
+.hl-in{max-width:1300px;margin:0 auto;}
+.hll{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.hll li{padding:13px 16px;background:#fff;font-size:14px;color:#555;line-height:1.65;border-left:3px solid #1c1c1c;}
+.hll-w li{background:#f4f3f0;}
+.hll li strong{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#1c1c1c;margin-bottom:2px;font-weight:700;}
+.nxt{margin-top:14px;padding:16px 18px;background:#1c1c1c;}
+.nxt .nt{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:7px;}
+.nxt p{font-size:13px;color:rgba(255,255,255,.45);line-height:1.65;}
+/* FULL WIDTH SITE PHOTO */
+.fw-photo{overflow:hidden;height:500px;}
+.fw-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.88);}
+/* COMPLETED TABLE */
+.comp{padding:80px 5vw;background:#fff;}
+.comp-in{max-width:1300px;margin:0 auto;}
+.h2d{font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,5vw,60px);line-height:.92;color:#1c1c1c;letter-spacing:1px;margin-bottom:26px;}
+.slbd{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#aaa;margin-bottom:12px;}
+.ctbl{width:100%;border-collapse:collapse;margin-top:44px;}
+.ctbl th{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#aaa;padding:10px 12px;text-align:left;border-bottom:2px solid #1c1c1c;}
+.ctbl td{padding:13px 12px;border-bottom:1px solid #eee;vertical-align:top;font-size:14px;color:#555;}
+.ctbl tr:hover td{background:#fafafa;}
+.cn{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.5px;color:#1c1c1c;}
+.cs{font-size:12px;color:#bbb;margin-top:2px;}
+.cv{font-family:'Bebas Neue',sans-serif;font-size:17px;color:#1c1c1c;white-space:nowrap;}
+.cbg{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border:1px solid #ccc;color:#aaa;display:inline-block;}
+/* CONTACT */
+.ct{background:#141414;padding:90px 5vw;text-align:center;}
+.ct-in{max-width:600px;margin:0 auto;}
+.cth{font-family:'Bebas Neue',sans-serif;font-size:clamp(46px,7vw,86px);color:#fff;letter-spacing:2px;line-height:.9;margin-bottom:18px;}
+.cts{font-size:15px;color:rgba(255,255,255,.38);margin-bottom:40px;line-height:1.7;font-weight:300;}
+.ctls{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:36px;}
+.cl{display:flex;align-items:center;gap:8px;text-decoration:none;color:rgba(255,255,255,.5);font-size:14px;transition:color .2s;}
+.cl:hover{color:#fff;}
+.bw{display:inline-block;background:#fff;color:#111;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:13px 30px;}
+footer{background:#0f0f0f;padding:28px 5vw;border-top:1px solid rgba(255,255,255,.05);}
+.fi{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+.fl img{height:28px;filter:brightness(0) invert(1);opacity:.3;}
+.fc{font-size:11px;color:rgba(255,255,255,.2);}
+.fn{display:flex;gap:20px;list-style:none;}
+.fn a{text-decoration:none;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2);transition:color .2s;}
+.fn a:hover{color:rgba(255,255,255,.6);}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
+.rv.in{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.08s;}.d2{transition-delay:.16s;}
+@media(max-width:1024px){
+  .pp,.pp.flip{grid-template-columns:1fr;direction:ltr;}
+  .pp-img,.pp-img2,.pp-img img,.pp-img2 img{min-height:300px;}
+  .pp-img2{grid-template-columns:1fr 1fr;}
+  .prog-wrap{grid-template-columns:1fr;}.prog-img img{min-height:300px;}
+}
+@media(max-width:768px){
+  nav{padding:0 4vw;}.nl,.ncta{display:none;}.hbg{display:flex;}
+  .pp-bd,.pp-bdd{padding:48px 4vw;}
+  .prog-data,.prog-data-gr{padding:36px 4vw;}
+  .hl-sec,.hl-sec-w,.comp{padding:60px 4vw;}
+  .ctbl{display:block;overflow-x:auto;}
+}
+</style>
+</head>
+<body>
+<nav id="nb">
+  <a href="index.html" class="logo"><img src="images/logo.svg" alt="Benz General Contracting" onerror="this.src='images/logo.png'"></a>
+  <ul class="nl"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html" class="on">Projects</a></li></ul>
+  <a href="#contact" class="ncta">Contact Us</a>
+  <button class="hbg" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mn" id="mn"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="#contact">Contact Us</a></div>
+
+<!-- MAJOR PROJECTS DIVIDER — dark with logo watermark, PDF page 10 -->
+<div class="div-pg">
+  <div class="div-wm"><img src="images/logo.svg" alt="" onerror="this.src='images/logo.png'"></div>
+  <div class="div-body"><p class="div-lbl">Portfolio</p><div class="div-h">MAJOR<br>PROJECTS</div></div>
+</div>
+
+<!-- ECO DRIVE — p_ecodrive.jpg left, details right, PDF page 11 -->
+<div class="pp rv">
+  <div class="pp-img"><img src="images/p_ecodrive.jpg" alt="Eco Drive Dubai"></div>
+  <div class="pp-bd">
+    <p class="pp-loc"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Al Qouz Industrial First, Dubai</p>
+    <h2 class="pp-h">ECO<br>DRIVE</h2>
+    <p class="pp-desc">Eco Drive – Proposed Internal Training Yard for Mohammad Bin Ahmad Bin Saeed Al Qassimi. Plot No. 3640238 Al Qouz Ind.first, Dubai.</p>
+    <div class="pp-dets">
+      <div class="pp-det"><strong>Client:</strong> Eco Drive</div>
+      <div class="pp-det"><strong>Consultant:</strong> Al Waha Engineering Consultants</div>
+      <div class="pp-det"><strong>Status:</strong> Completed</div>
+    </div>
+    <div class="pp-val">AED 15 Million</div><br>
+    <span class="pp-st s-d">Completed</span>
+  </div>
+</div>
+
+<!-- REEM ELEVEN — p_reem11_render.jpg left, details right, PDF page 12 -->
+<div class="pp flip rv" style="background:#f4f3f0;">
+  <div class="pp-img"><img src="images/p_reem11_render.jpg" alt="Reem Eleven Al Reem Island"></div>
+  <div class="pp-bdd">
+    <p class="pp-loc"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Al Reem Island, Abu Dhabi</p>
+    <h2 class="pp-h">REEM<br>ELEVEN</h2>
+    <p class="pp-desc">Plot C34 – Residential Building (25 storeys). Configuration: Ground + 4 Podium Levels + 1st Floor + Typical 2nd to 19th Floors + MEP Roof.</p>
+    <div class="pp-dets">
+      <div class="pp-det"><strong>Client:</strong> SAAS Properties</div>
+      <div class="pp-det"><strong>Consultant:</strong> JDLA Architectural Engineering Consultancy</div>
+      <div class="pp-det"><strong>Value:</strong> AED 150 Million</div>
+      <div class="pp-det"><strong>Status:</strong> In-progress (77%)</div>
+    </div>
+    <div class="pp-val">AED 150 Million</div><br>
+    <span class="pp-st s-a">In Progress — 77%</span>
+  </div>
+</div>
+
+<!-- REEM ELEVEN PROGRESS — aerial left, table right, PDF page 13 -->
+<div class="prog-sec">
+  <div class="prog-wrap rv">
+    <div class="prog-img"><img src="images/p_reem11_aerial.jpg" alt="Reem Eleven construction site"></div>
+    <div class="prog-data">
+      <div class="prog-title">REEM<br>ELEVEN</div>
+      <table class="ptbl">
+        <thead><tr><th>Description</th><th>Planned<br>Work %</th><th>Actual<br>Completed %</th><th>Activity<br>Completed %</th></tr></thead>
+        <tbody>
+          <tr><td>General Requirements &amp; Preliminaries</td><td class="pct g">6%</td><td class="pct g">6%</td><td class="pct g">100%</td></tr>
+          <tr><td>Site Works</td><td>2%</td><td>2%</td><td class="pct g">100%</td></tr>
+          <tr><td>Concrete Works</td><td>17%</td><td>17%</td><td class="pct g">100%</td></tr>
+          <tr><td>Masonry Works</td><td>2%</td><td>2%</td><td class="pct g">100%</td></tr>
+          <tr><td>Provisional Sums</td><td>49%</td><td class="pct a">33%</td><td class="pct a">67%</td></tr>
+          <tr><td>Finishes</td><td>9%</td><td class="pct a">8%</td><td class="pct a">89%</td></tr>
+          <tr><td>Miscellaneous</td><td>1%</td><td class="pct a">0%</td><td class="pct a">0%</td></tr>
+          <tr><td>PS Item Adjustments</td><td>9%</td><td class="pct a">5%</td><td class="pct a">56%</td></tr>
+          <tr><td>Variation Orders</td><td>5%</td><td>4%</td><td class="pct a">80%</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>100%</strong></td><td><strong>77%</strong></td><td><strong>77%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- REEM ELEVEN KEY HIGHLIGHTS — PDF page 15 -->
+<div class="hl-sec-w rv">
+  <div class="hl-in">
+    <div class="prog-title" style="margin-bottom:20px;">Key Highlights</div>
+    <ul class="hll hll-w">
+      <li><strong>Strong Control on Core Activities</strong>Structural backbone (Concrete & Masonry) is on track, ensuring no delays in subsequent trades.</li>
+      <li><strong>Integrated Resource Deployment</strong>Dedicated manpower and equipment already mobilised; no reliance on external contractors.</li>
+      <li><strong>Financial Self-Sufficiency</strong>All works funded through equity, eliminating financing risk and ensuring uninterrupted cash flow.</li>
+      <li><strong>Specialist Works & Provisional Items</strong>Acoustic, façade, and luxury fit-outs scheduled post-core completion; procurement strategy in place.</li>
+      <li><strong>Variation Orders & Adjustments</strong>Managed within approved limits (currently 4% complete), reflecting proactive change control.</li>
+    </ul>
+    <div style="margin-top:24px;">
+      <div class="prog-title" style="font-size:clamp(24px,3vw,36px);margin-bottom:16px;">Risk Mitigation & Smooth Delivery Assurance</div>
+      <ul class="hll hll-w">
+        <li><strong>Schedule Control</strong>Earned Value tracking and S-Curve monitoring implemented for early variance detection.</li>
+        <li><strong>Quality & Compliance</strong>ISO-aligned Integrated Management System ensures adherence to UAE regulations.</li>
+        <li><strong>Resource Buffer</strong>Sufficient manpower and equipment capacity to accelerate finishing works if required.</li>
+      </ul>
+    </div>
+    <div class="nxt"><div class="nt">Next Steps</div><p>Focus on finishes and provisional items (luxury fit-outs, MEP enhancements) to drive completion from 77% to 100%. Maintain current pace on façade and specialist works to meet handover targets.</p></div>
+  </div>
+</div>
+
+<!-- REEM EIGHT — p_reem8_render.jpg left, details right, PDF page 16 -->
+<div class="pp flip rv">
+  <div class="pp-img"><img src="images/p_reem8_render.jpg" alt="Reem Eight Abu Dhabi render"></div>
+  <div class="pp-bd">
+    <p class="pp-loc"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Al Reem Island, Abu Dhabi</p>
+    <h2 class="pp-h">REEM<br>EIGHT</h2>
+    <p class="pp-desc">Plot C08 – Residential Building. Configuration: 2 Basements + Mangrove Level 1 + Ground + Upper Ground + 8 Floors + Roof. Concrete and Masonry 100% complete.</p>
+    <div class="pp-dets">
+      <div class="pp-det"><strong>Client:</strong> SAAS Properties</div>
+      <div class="pp-det"><strong>Consultant:</strong> JDLA Architectural Engineering Consultancy</div>
+      <div class="pp-det"><strong>Overall:</strong> 80% Completed</div>
+    </div>
+    <div class="pp-val">AED 100 Million</div><br>
+    <span class="pp-st s-a">In Progress — 80%</span>
+  </div>
+</div>
+
+<!-- REEM EIGHT PROGRESS — p_reem8_aerial.jpg left, table right, PDF page 17 -->
+<div class="prog-sec">
+  <div class="prog-wrap rv">
+    <div class="prog-img"><img src="images/p_reem8_aerial.jpg" alt="Reem Eight construction aerial"></div>
+    <div class="prog-data-gr">
+      <div class="prog-title">REEM<br>EIGHT</div>
+      <table class="ptbl">
+        <thead><tr><th>Description</th><th>Planned<br>Work %</th><th>Actual<br>Completed %</th><th>Activity<br>Completed %</th></tr></thead>
+        <tbody>
+          <tr><td>General Requirements &amp; Preliminaries</td><td class="pct g">6%</td><td class="pct g">6%</td><td class="pct g">100%</td></tr>
+          <tr><td>Site Works</td><td>3%</td><td>3%</td><td class="pct g">94%</td></tr>
+          <tr><td>Concrete Works</td><td>25%</td><td>25%</td><td class="pct g">100%</td></tr>
+          <tr><td>Masonry Works</td><td>3%</td><td>3%</td><td class="pct g">100%</td></tr>
+          <tr><td>Provisional Sums</td><td>24%</td><td class="pct a">14%</td><td class="pct a">58%</td></tr>
+          <tr><td>Joinery</td><td>2%</td><td class="pct a">0%</td><td class="pct a">1%</td></tr>
+          <tr><td>Finishes</td><td>14%</td><td class="pct a">11%</td><td class="pct a">83%</td></tr>
+          <tr><td>MEP</td><td>19%</td><td class="pct a">15%</td><td class="pct a">78%</td></tr>
+          <tr><td>PS Item Adjustments</td><td>4%</td><td>3%</td><td class="pct a">71%</td></tr>
+          <tr><td>Variation Orders</td><td>1%</td><td>1%</td><td class="pct a">69%</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>100%</strong></td><td><strong>80%</strong></td><td><strong>80%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- REEM EIGHT SITE PHOTOS — two photos side by side, PDF page 18 -->
+<div class="pp rv" style="background:#f4f3f0;">
+  <div class="pp-img2">
+    <img src="images/p_reem8_site1.jpg" alt="Reem Eight site">
+    <img src="images/p_reem8_site2.jpg" alt="Reem Eight site">
+  </div>
+  <div class="pp-bdd">
+    <div class="prog-title" style="margin-bottom:16px;">REEM EIGHT<br>KEY HIGHLIGHTS</div>
+    <ul class="hll" style="background:transparent;">
+      <li style="background:#fff;"><strong>Core Structure Complete</strong>Concrete and Masonry at 100% — structural backbone fully on track.</li>
+      <li style="background:#fff;"><strong>Financial Self-Sufficiency</strong>All works funded through equity — no financing risk.</li>
+      <li style="background:#fff;"><strong>Finishes Advancing</strong>Plaster &amp; Paint 83%. Tiling/Marble Work 100% complete.</li>
+      <li style="background:#fff;"><strong>MEP Progress</strong>78% complete with strong technical coordination.</li>
+    </ul>
+    <div class="nxt"><div class="nt">Next Steps</div><p>Focus on finishes and provisional items to drive completion from 80% to 100%.</p></div>
+  </div>
+</div>
+
+<!-- NEW PROJECTS DIVIDER — PDF page 20 -->
+<div class="div-pg">
+  <div class="div-wm"><img src="images/logo.svg" alt="" onerror="this.src='images/logo.png'"></div>
+  <div class="div-body"><p class="div-lbl">2025 — Ongoing</p><div class="div-h">NEW<br>PROJECTS</div></div>
+</div>
+
+<!-- ST. REGIS — p_stregis_render.jpg left, details right, PDF page 21 -->
+<div class="pp rv">
+  <div class="pp-img"><img src="images/p_stregis_render.jpg" alt="The St. Regis Residences Al Maryah Island"></div>
+  <div class="pp-bd">
+    <p class="pp-loc"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Al Maryah Island, Abu Dhabi</p>
+    <h2 class="pp-h">THE ST. REGIS<br>RESIDENCES</h2>
+    <p class="pp-desc">Residential Building. Configuration: 4 Basements + Basement + Ground Floor + Underground Floor + 33 Typical Floors + Roof.</p>
+    <div class="pp-dets">
+      <div class="pp-det"><strong>Units:</strong> 161 — 1, 2, 3 Bed, Duplexes, Penthouses</div>
+      <div class="pp-det"><strong>Client:</strong> SAAS Properties</div>
+      <div class="pp-det"><strong>Consultant:</strong> Brewer Smith Brewer</div>
+    </div>
+    <div class="pp-val">AED 700 Million</div><br>
+    <span class="pp-st s-n">New Project</span>
+  </div>
+</div>
+
+<!-- ST. REGIS SITE — full-width site photo, PDF page 22 -->
+<div class="fw-photo rv">
+  <img src="images/p_stregis_site.jpg" alt="St. Regis Residences construction site Al Maryah Island">
+</div>
+
+<!-- SAAS HILLS — p_saashills_render.jpg left, details right, PDF page 23 -->
+<div class="pp flip rv" style="background:#f4f3f0;">
+  <div class="pp-img"><img src="images/p_saashills_render.jpg" alt="SAAS Hills Dubai Science Park"></div>
+  <div class="pp-bdd">
+    <p class="pp-loc"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Science Park, Dubai</p>
+    <h2 class="pp-h">SAAS<br>HILLS</h2>
+    <p class="pp-desc">Residential Building. Configuration: Upper Basement + Basement + Ground Floor + 2 Podium Parking Levels + 34 Typical Floors. Plot No. 672-7779, Dubai Science Park.</p>
+    <div class="pp-dets">
+      <div class="pp-det"><strong>Units:</strong> 854 — Studio, 1, 2, 3, 4 Bed</div>
+      <div class="pp-det"><strong>Client:</strong> SAAS Properties</div>
+      <div class="pp-det"><strong>Consultant:</strong> Al Khawaja Engineering Consultants (KWEC)</div>
+    </div>
+    <div class="pp-val">AED 500 Million</div><br>
+    <span class="pp-st s-n">New Project</span>
+  </div>
+</div>
+
+<!-- SAAS HILLS SITE — p_saashills_site.jpg full width, PDF page 24 -->
+<div class="fw-photo rv">
+  <img src="images/p_saashills_site.jpg" alt="SAAS Hills construction site Dubai">
+</div>
+
+<!-- SAAS HEIGHTS — p_saasheights_render.jpg left, details right, PDF page 25 -->
+<div class="pp rv">
+  <div class="pp-img"><img src="images/p_saasheights_render.jpg" alt="SAAS Heights Al Reem Island Abu Dhabi"></div>
+  <div class="pp-bd">
+    <p class="pp-loc"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Al Reem Island, Abu Dhabi</p>
+    <h2 class="pp-h">SAAS<br>HEIGHTS</h2>
+    <p class="pp-desc">Residential Building on Al Reem Island, Abu Dhabi. A landmark twin-tower development by SAAS Sky Properties.</p>
+    <div class="pp-dets">
+      <div class="pp-det"><strong>Units:</strong> 268 — 1, 2, 3, Duplexes, Penthouses</div>
+      <div class="pp-det"><strong>Client:</strong> SAAS Sky Properties</div>
+      <div class="pp-det"><strong>Consultant:</strong> Ken International</div>
+    </div>
+    <div class="pp-val">AED 500 Million</div><br>
+    <span class="pp-st s-n">New Project</span>
+  </div>
+</div>
+
+<!-- SAAS HEIGHTS SITE — p_saasheights_site.jpg full width, PDF page 26 -->
+<div class="fw-photo rv">
+  <img src="images/p_saasheights_site.jpg" alt="SAAS Heights construction site Abu Dhabi">
+</div>
+
+<!-- CONTACT -->
+<section class="ct" id="contact"><div class="ct-in">
+  <h2 class="cth">START YOUR<br>PROJECT</h2>
+  <p class="cts">Have a project in mind? Our experienced team in Abu Dhabi is ready to deliver your vision.</p>
+  <div class="ctls">
+    <a href="tel:+97126733399" class="cl"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.23 2 2 0 012 .05h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>+971 2 673 3399</a>
+    <a href="mailto:info@benzcontracting.ae" class="cl"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>info@benzcontracting.ae</a>
+  </div>
+  <a href="mailto:info@benzcontracting.ae" class="bw">Send Us a Message</a>
+</div></section>
+<footer><div class="fi">
+  <div class="fl"><img src="images/logo.svg" alt="Benz" onerror="this.src='images/logo.png'"></div>
+  <span class="fc">© 2025 Benz General Contracting LLC. All rights reserved.</span>
+  <ul class="fn"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></footer>
+<script>
+var h=document.getElementById('hbg'),m=document.getElementById('mn');
+h.addEventListener('click',function(){this.classList.toggle('on');m.classList.toggle('on');});
+document.querySelectorAll('.mn a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('on');m.classList.remove('on');});});
+var ob=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in');});},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){ob.observe(el);});
+window.addEventListener('scroll',function(){document.getElementById('nb').style.height=window.scrollY>60?'56px':'70px';});
+</script>
+</body>
+</html>

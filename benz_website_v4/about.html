@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Benz General Contracting LLC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Barlow',sans-serif;color:#222;overflow-x:hidden;background:#fff;}
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:rgba(18,18,18,.97);backdrop-filter:blur(10px);transition:height .3s;}
+.logo{text-decoration:none;display:flex;align-items:center;}.logo img{height:48px;filter:brightness(0) invert(1);}
+.nl{display:flex;gap:32px;list-style:none;align-items:center;}
+.nl a{text-decoration:none;color:rgba(255,255,255,.6);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:500;transition:color .2s;}
+.nl a:hover,.nl a.on{color:#fff;}
+.ncta{background:#fff;color:#111;padding:9px 24px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;text-decoration:none;}
+.hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:2px;}
+.hbg span{display:block;width:24px;height:2px;background:#fff;transition:all .3s;}
+.hbg.on span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hbg.on span:nth-child(2){opacity:0;}
+.hbg.on span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.mn{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(18,18,18,.98);z-index:998;padding:20px 5vw 28px;}
+.mn.on{display:block;}
+.mn a{display:block;color:#fff;text-decoration:none;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+/* PAGE HERO */
+.ph{padding-top:70px;min-height:360px;display:flex;align-items:flex-end;position:relative;overflow:hidden;background:#141414;}
+.phbg{position:absolute;inset:0;background:url('images/hero_skyline.jpg') center 35%/cover no-repeat;filter:brightness(.18);}
+.phov{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,20,20,.96),rgba(20,20,20,.45));}
+.phb{position:relative;z-index:2;padding:60px 5vw 50px;max-width:1300px;width:100%;margin:0 auto;}
+.bc{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:12px;}
+.bc a{color:rgba(255,255,255,.38);text-decoration:none;}
+.ph1{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,9vw,100px);color:#fff;letter-spacing:2px;line-height:.88;}
+/* SHARED */
+.slb{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:12px;}
+.slbd{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#aaa;margin-bottom:12px;}
+.h2w{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,64px);line-height:.92;color:#fff;letter-spacing:1px;margin-bottom:24px;}
+.h2d{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,5vw,64px);line-height:.92;color:#1c1c1c;letter-spacing:1px;margin-bottom:24px;}
+.pw{font-size:15px;color:rgba(255,255,255,.45);line-height:1.8;margin-bottom:14px;font-weight:300;}
+.pd{font-size:15px;color:#555;line-height:1.8;margin-bottom:14px;font-weight:300;}
+.bw{display:inline-block;background:#fff;color:#111;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:13px 30px;transition:background .2s;}
+.bw:hover{background:#e0e0e0;}
+/* INTRO */
+.intro{background:#f4f3f0;padding:90px 5vw;}
+.intro-in{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;}
+.ibox{background:#fff;padding:38px 32px;}
+.ibt{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;color:#1c1c1c;margin-bottom:22px;}
+.step{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid #eee;}
+.step:last-child{border-bottom:none;}
+.sn{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#ddd;min-width:36px;line-height:1;}
+.st2{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.5px;color:#1c1c1c;margin-bottom:3px;}
+.sd{font-size:13px;color:#888;line-height:1.6;}
+/* MVV — dark left / white right, exactly PDF page 4 */
+.mvv{display:grid;grid-template-columns:1fr 1fr;}
+.mvvd{background:#1c1c1c;padding:80px 5vw;}
+.mvvdi{max-width:640px;margin-left:auto;padding-right:40px;}
+.mb{margin-bottom:42px;}
+.mb:last-child{margin-bottom:0;}
+.mlb{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;color:#fff;margin-bottom:14px;}
+.mul{list-style:none;}
+.mul li{font-size:14px;color:rgba(255,255,255,.42);line-height:1.75;padding:8px 0 8px 14px;border-bottom:1px solid rgba(255,255,255,.06);position:relative;font-weight:300;}
+.mul li::before{content:'·';position:absolute;left:0;color:rgba(255,255,255,.22);font-size:18px;line-height:1.3;}
+.mul li:last-child{border-bottom:none;}
+.mvvw{background:#fff;padding:80px 5vw;}
+.mvvwi{max-width:640px;padding-left:40px;}
+.cvh{font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,5vw,60px);color:#1c1c1c;letter-spacing:1px;margin-bottom:42px;line-height:.92;}
+.cvg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:20px;}
+.cvg2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.cvi{text-align:center;}
+.cvic{width:52px;height:52px;margin:0 auto 10px;border:1.5px solid #ccc;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.cvic svg{width:24px;height:24px;color:#333;}
+.cvn{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;color:#333;}
+/* QUALITY — text left, hardhat right, PDF page 5 */
+.qual{background:#fff;padding:90px 5vw;}
+.qual-in{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.qual-img img{width:100%;display:block;object-fit:cover;}
+.cert-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+.cert{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;padding:5px 12px;border:1px solid #ccc;color:#666;}
+/* COMPANY DETAILS — dark split, PDF page 6 */
+.codet{background:#1c1c1c;}
+.codet-in{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;}
+.cdl{padding:80px 5vw;display:flex;align-items:center;}
+.cdr{padding:80px 5vw;border-left:1px solid rgba(255,255,255,.07);}
+.ci{font-size:14px;color:rgba(255,255,255,.38);line-height:1.8;margin-bottom:22px;font-weight:300;}
+.cd{margin-bottom:18px;}
+.cd .r{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:3px;}
+.cd .nm{font-size:15px;color:#fff;font-weight:500;}
+/* TEAM CARDS — dark black border card, exactly PDF page 7 */
+.team{background:#f4f3f0;padding:90px 5vw;}
+.team-in{max-width:1300px;margin:0 auto;}
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:50px;}
+.tc{background:#fff;overflow:hidden;}
+.tcp{width:100%;aspect-ratio:1/1.15;overflow:hidden;background:#1c1c1c;border:7px solid #1c1c1c;}
+.tcp img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;filter:grayscale(8%);transition:filter .3s;}
+.tc:hover .tcp img{filter:grayscale(0%);}
+.tcb{padding:14px 14px 18px;border:1px solid #eee;border-top:none;}
+.tcn{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.5px;color:#1c1c1c;margin-bottom:3px;}
+.tcr{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#999;margin-bottom:10px;font-weight:600;}
+.tct{font-size:12px;color:#777;line-height:1.6;font-weight:300;}
+/* ENGINEERING */
+.eng{background:#fff;padding:90px 5vw;}
+.eng-in{max-width:1300px;margin:0 auto;}
+/* COMPLETED TABLE */
+.comp{padding:80px 5vw;background:#fff;}
+.comp-in{max-width:1300px;margin:0 auto;}
+.ctbl{width:100%;border-collapse:collapse;margin-top:44px;}
+.ctbl th{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#aaa;padding:10px 12px;text-align:left;border-bottom:2px solid #1c1c1c;}
+.ctbl td{padding:13px 12px;border-bottom:1px solid #eee;vertical-align:top;font-size:14px;color:#555;}
+.ctbl tr:hover td{background:#fafafa;}
+.cn{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.5px;color:#1c1c1c;}
+.cs{font-size:12px;color:#bbb;margin-top:2px;}
+.cv{font-family:'Bebas Neue',sans-serif;font-size:17px;color:#1c1c1c;white-space:nowrap;}
+.cbg{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border:1px solid #ccc;color:#aaa;display:inline-block;}
+/* EMPLOYEES & EQUIPMENT — page 9 */
+.cap{background:#f4f3f0;padding:90px 5vw;}
+.cap-in{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.en2{display:flex;gap:36px;margin-bottom:42px;flex-wrap:wrap;}
+.en .n{font-family:'Bebas Neue',sans-serif;font-size:52px;color:#1c1c1c;line-height:1;}
+.en .l{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#aaa;margin-top:3px;}
+.eqt{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;color:#1c1c1c;margin-bottom:20px;}
+.eqg{display:grid;grid-template-columns:1fr 1fr;}
+.eqi{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid #e0e0e0;}
+.eqi:nth-last-child(-n+2){border-bottom:none;}
+.eqn{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#1c1c1c;min-width:34px;line-height:1;}
+.eql{font-size:13px;color:#666;}
+.cap-img img{width:100%;display:block;object-fit:cover;aspect-ratio:4/3;}
+/* CONTACT */
+.ct{background:#141414;padding:90px 5vw;text-align:center;}
+.ct-in{max-width:600px;margin:0 auto;}
+.cth{font-family:'Bebas Neue',sans-serif;font-size:clamp(46px,7vw,86px);color:#fff;letter-spacing:2px;line-height:.9;margin-bottom:18px;}
+.cts{font-size:15px;color:rgba(255,255,255,.38);margin-bottom:40px;line-height:1.7;font-weight:300;}
+.ctls{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:36px;}
+.cl{display:flex;align-items:center;gap:8px;text-decoration:none;color:rgba(255,255,255,.5);font-size:14px;transition:color .2s;}
+.cl:hover{color:#fff;}
+footer{background:#0f0f0f;padding:28px 5vw;border-top:1px solid rgba(255,255,255,.05);}
+.fi{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+.fl img{height:28px;filter:brightness(0) invert(1);opacity:.3;}
+.fc{font-size:11px;color:rgba(255,255,255,.2);}
+.fn{display:flex;gap:20px;list-style:none;}
+.fn a{text-decoration:none;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.2);transition:color .2s;}
+.fn a:hover{color:rgba(255,255,255,.6);}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
+.rv.in{opacity:1;transform:translateY(0);}
+.d1{transition-delay:.08s;}.d2{transition-delay:.16s;}.d3{transition-delay:.24s;}.d4{transition-delay:.32s;}
+@media(max-width:1024px){
+  .intro-in{grid-template-columns:1fr;gap:40px;}
+  .mvv{grid-template-columns:1fr;}.mvvdi,.mvvwi{max-width:100%;padding:0;}
+  .qual-in{grid-template-columns:1fr;gap:48px;}
+  .codet-in{grid-template-columns:1fr;}.cdr{border-left:none;border-top:1px solid rgba(255,255,255,.07);}
+  .tg{grid-template-columns:repeat(2,1fr);}
+  .cap-in{grid-template-columns:1fr;gap:48px;}
+}
+@media(max-width:768px){
+  nav{padding:0 4vw;}.nl,.ncta{display:none;}.hbg{display:flex;}
+  .tg{grid-template-columns:1fr 1fr;}
+  .eqg{grid-template-columns:1fr;}
+  .intro,.qual,.team,.eng,.cap{padding:64px 4vw;}
+  .mvvd,.mvvw,.cdl,.cdr{padding:64px 4vw;}
+}
+@media(max-width:480px){.tg{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav id="nb">
+  <a href="index.html" class="logo"><img src="images/logo.svg" alt="Benz General Contracting" onerror="this.src='images/logo.png'"></a>
+  <ul class="nl"><li><a href="index.html">Home</a></li><li><a href="about.html" class="on">About</a></li><li><a href="projects.html">Projects</a></li></ul>
+  <a href="#contact" class="ncta">Contact Us</a>
+  <button class="hbg" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mn" id="mn"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="#contact">Contact Us</a></div>
+
+<div class="ph"><div class="phbg"></div><div class="phov"></div>
+  <div class="phb"><p class="bc"><a href="index.html">Home</a> / About Us</p><h1 class="ph1">ABOUT<br>BENZ</h1></div>
+</div>
+
+<!-- INTRO -->
+<section class="intro"><div class="intro-in">
+  <div class="rv">
+    <p class="slbd">Who We Are</p>
+    <h2 class="h2d">BUILT ON<br>EXCELLENCE</h2>
+    <p class="pd">Benz General Contracting started as an engineering subsidiary of SAAS Group, a reputed name in the construction industry in the UAE. Our comprehensive range of services include warehouse contracting, interior design solutions, precast concrete works, and all types of building projects.</p>
+    <p class="pd">With extensive experience and an unwavering commitment to excellence, we have established ourselves as a trusted name in the industry — capable of bringing any vision to life regardless of scope or complexity.</p>
+  </div>
+  <div class="rv d2"><div class="ibox">
+    <div class="ibt">OUR APPROACH</div>
+    <div class="step"><div class="sn">01</div><div><div class="st2">THINK</div><div class="sd">Carefully and methodically assess every requirement to surpass client objectives.</div></div></div>
+    <div class="step"><div class="sn">02</div><div><div class="st2">DESIGN</div><div class="sd">Realize all stakeholder requirements while creating efficient, functional design.</div></div></div>
+    <div class="step"><div class="sn">03</div><div><div class="st2">BUILD</div><div class="sd">Unwavering commitment to delivering exceptional quality at every build phase.</div></div></div>
+  </div></div>
+</div></section>
+
+<!-- MISSION VISION VALUES — split dark/white, PDF page 4 -->
+<section class="mvv" id="values">
+  <div class="mvvd"><div class="mvvdi">
+    <div class="mb rv"><div class="mlb">MISSION</div><ul class="mul"><li>Guide customers through the fundamentals of their business.</li><li>Focus on the key operational aspects of their business.</li></ul></div>
+    <div class="mb rv"><div class="mlb">VISION</div><ul class="mul"><li>Contribute to the growth of an increasingly discerning market and industry.</li><li>Achieve customer satisfaction through outstanding workmanship.</li><li>Deliver high-quality design, innovative concepts, functionality and style.</li></ul></div>
+    <div class="mb rv"><div class="mlb">VALUES</div><ul class="mul"><li>Emphasis on quality work as a core part of our corporate culture.</li><li>Quality awareness and best practices at all organizational levels.</li><li>Leadership by example and commitment to quality management.</li><li>Provide the best solutions to achieve client satisfaction.</li><li>Strive to be the best quality-driven corporation in the industry.</li></ul></div>
+  </div></div>
+  <div class="mvvw"><div class="mvvwi">
+    <div class="cvh rv">CORE<br>VALUES</div>
+    <div class="cvg">
+      <div class="cvi rv"><div class="cvic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="cvn">Commitment</div></div>
+      <div class="cvi rv d1"><div class="cvic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></div><div class="cvn">Safety</div></div>
+      <div class="cvi rv d2"><div class="cvic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div><div class="cvn">Teamwork</div></div>
+    </div>
+    <div class="cvg2">
+      <div class="cvi rv"><div class="cvic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><div class="cvn">Quality</div></div>
+      <div class="cvi rv d1"><div class="cvic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><div class="cvn">Customer Satisfaction</div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- QUALITY — text left, Benz hardhat photo right, PDF page 5 -->
+<section class="qual" id="quality"><div class="qual-in">
+  <div class="rv">
+    <p class="slbd">Standards &amp; Compliance</p>
+    <h2 class="h2d">OUR COMMITMENT TO QUALITY, SAFETY &amp; SUSTAINABILITY</h2>
+    <p class="pd">We, the management of Benz General Contracting LLC, are committed to becoming a leading company in our field by complying with and continually improving the implementation of local and international standards, including ISO 9001:2008, ISO 14001:2004, OHSAS 18001:2007, Abu Dhabi Municipality and Dubai Municipality regulations.</p>
+    <p class="pd">We are committed to complying with local, federal, and international laws, regulations, guidelines and standards. We fully understand our responsibility to safeguard the environment and are committed to protecting it by the responsible use of natural resources, proper waste management and minimization. We design and carry out our activities in a manner that prevents pollution and avoids harm to the environment and surrounding communities.</p>
+    <p class="pd">We are also committed to ensuring the health and safety of our employees, our contractors, visitors, and neighboring communities. We safeguard our personnel from occupational injury and illness by providing appropriate training, awareness, and personal protective equipment.</p>
+    <p class="pd">100% Customer satisfaction is our primary objective, which we ensure by providing high-quality, timely, and cost-effective services.</p>
+    <p class="pd">Clear, ambitious, measurable, and inspiring IMS objectives have been established to drive continual improvement. To ensure continual improvement of our IMS policy, processes, and procedures, we review our IMS periodically. This ensures that quality is built into our processes to deliver safe, responsible, and reliable performance.</p>
+    <div class="cert-row"><span class="cert">ISO 9001:2008</span><span class="cert">ISO 14001:2004</span><span class="cert">OHSAS 18001:2007</span><span class="cert">Abu Dhabi Municipality</span><span class="cert">Dubai Municipality</span></div>
+  </div>
+  <div class="qual-img rv d2"><img src="images/hardhat.jpg" alt="Benz General Contracting Quality"></div>
+</div></section>
+
+<!-- COMPANY DETAILS — dark split, PDF page 6 -->
+<section class="codet"><div class="codet-in">
+  <div class="cdl rv"><h2 class="h2w" style="margin:0;">COMPANY<br>DETAILS</h2></div>
+  <div class="cdr rv d1">
+    <p class="ci">1st Floor, Reem Nine Building, Al Reem Island, Abu Dhabi<br>United Arab Emirates</p>
+    <p class="ci">Telephone: +971 2 673 3399<br>Email: info@benzcontracting.ae<br>Website: www.benzcontracting.ae</p>
+    <div class="cd"><div class="r">Chairman</div><div class="nm">Ahmad Bin Mohammad Bin Saeed Al Qassimi</div></div>
+    <div class="cd"><div class="r">CEO</div><div class="nm">Naser Al Ali</div></div>
+    <div class="cd"><div class="r">Operations Manager</div><div class="nm">Eng. Mahmood Kamil</div></div>
+  </div>
+</div></section>
+
+<!-- MANAGEMENT TEAM — 4 dark-framed cards, PDF page 7, CORRECT photos -->
+<section class="team" id="team"><div class="team-in">
+  <p class="slbd rv">Leadership</p>
+  <h2 class="h2d rv">MANAGEMENT TEAM</h2>
+  <div class="tg">
+    <!-- img-014 = Ahmad Al Qassimi (Chairman) -->
+    <div class="tc rv">
+      <div class="tcp"><img src="images/t_ceo.jpg" alt="Ahmad Al Qassimi"></div>
+      <div class="tcb">
+        <div class="tcn">Mr. Ahmad Al Qassimi</div><div class="tcr">Chairman</div>
+        <p class="tct">Mr. Ahmad Al Qassimi is a distinguished leader in the UAE's real estate sector, bringing extensive expertise in property development and finance. He currently serves as the CEO of SAAS Properties and Chairman of SAAS Investment, where he has overseen the launch of more than 15 projects across the UAE, many of which have already been successfully delivered.</p>
+        <p class="tct" style="margin-top:8px;">In addition, he is a member of the Board of Directors at Waha Capital and Eco Drive, further reinforcing his active contribution to the region's real estate landscape.</p>
+      </div>
+    </div>
+    <!-- img-015 = Naser Al Ali (CEO) -->
+    <div class="tc rv d1">
+      <div class="tcp"><img src="images/t_chairman.jpg" alt="Naser Al Ali"></div>
+      <div class="tcb">
+        <div class="tcn">Mr. Naser Al Ali</div><div class="tcr">CEO</div>
+        <p class="tct">Mr. Naser Al Ali brings over 24 years of leadership experience, including more than a decade overseeing major contracting and real estate operations. Throughout his career, he has managed the successful delivery of key residential (villa) and community (infrastructure) projects across Al Samha, Al Rahba, Al Shamkha, and other prominent locations.</p>
+      </div>
+    </div>
+    <!-- img-017 = Basem Fouda (CFO) -->
+    <div class="tc rv d2">
+      <div class="tcp"><img src="images/t_cfo.jpg" alt="Basem Fouda"></div>
+      <div class="tcb">
+        <div class="tcn">Mr. Basem Fouda</div><div class="tcr">CFO</div>
+        <p class="tct">Mr. Basem Fouda brings over 25 years of experience in financial leadership across real estate, contracting, and large-scale development projects. Throughout his career, he has held senior roles with respected organizations including Nakheel, Dar Global, Ithra Dubai (ICD), and Al Futtaim Group, contributing to complex, multi-billion-dollar portfolios. In his role as Chief Financial Officer at Benz General Contracting, Basem oversees financial strategy, governance, and capital planning, supporting sustainable growth and operational efficiency. He has been directly involved in projects and global fundraising initiatives that have improved operational efficiency across portfolios exceeding USD 20 billion. Basem's leadership combines strong financial discipline with strategic insight, ensuring long-term value creation and financial resilience.</p>
+      </div>
+    </div>
+    <!-- img-018 = Mahmood Kamil (Operations Manager) -->
+    <div class="tc rv d3">
+      <div class="tcp"><img src="images/t_ops.jpg" alt="Mahmood Kamil Mohammed"></div>
+      <div class="tcb">
+        <div class="tcn">Mr. Mahmood Kamil Mohammed</div><div class="tcr">Operations Manager</div>
+        <p class="tct">Mr. Mahmood Kamil Mohammed brings over 26 years of extensive experience in engineering management, operations, and large-scale project delivery across the UAE. Throughout his career, he has held senior leadership roles with reputable organisations including Next Engineering Consultants, ASGC, and Consolidated Contractors Company (CCC), contributing to the successful delivery of luxury residential, industrial, and mixed-use developments. He has overseen project portfolios valued at over AED 1.3 billion, demonstrating strong operational oversight and strategic execution. In his role at Benz General Contracting, Mahmood drives operational excellence, value engineering, and client engagement, ensuring projects are delivered to the highest standards of quality, efficiency, and compliance. His leadership consistently supports profitability, performance optimisation, and long-term client satisfaction.</p>
+        <div class="tct" style="margin-top:10px;font-size:11px;line-height:1.6;">
+          <strong style="display:block;color:#1c1c1c;margin-bottom:4px;font-size:10px;letter-spacing:1px;text-transform:uppercase;">Track Record</strong>
+          <span><strong>Reem Nine:</strong> 3B + G + 22 + 1 Typical floors + R, AED 295 million, SAAS Properties, Benz General Contracting</span><br>
+          <span><strong>Omina Tower Private Office Projects of:</strong> 3B + G + 33 floors + PH + R, AED 375 million, The private of Sheikh Sultan Bin Khalifa Al Nahyan, Norul General Contracting</span><br>
+          <span><strong>Rodhat Towers Private Office Projects of:</strong> Two towers: 2B + G + 9 + R, AED 149 million, The private of Sheikh Sultan Bin Khalifa Al Nahyan, Norul General Contracting</span><br>
+          <span><strong>Moon Land Island Private Office Resort:</strong> Complex of 30 luxury chalets and SP, AED 110 million, The private of Sheikh Sultan Bin Khalifa Al Nahyan, Norul General Contracting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ENGINEERING TEAM — 4 cards, PDF page 8, CORRECT photos -->
+<section class="eng" id="engineering"><div class="eng-in">
+  <p class="slbd rv">On the Ground</p>
+  <h2 class="h2d rv">ENGINEERING TEAM</h2>
+  <div class="tg">
+    <!-- img-025 = Moh'd Ala Eddin Shami (Projects Director) -->
+    <div class="tc rv">
+      <div class="tcp"><img src="images/t_shami.jpg" alt="Moh'd Ala Eddin Shami"></div>
+      <div class="tcb">
+        <div class="tcn">Mr. Moh'd Ala Eddin Shami</div><div class="tcr">Projects Director</div>
+        <p class="tct">Mr. Moh'd Ala Eddin Shami brings over 28 years of extensive engineering and project management experience across building, highway, consultancy, and mixed-use development projects. Throughout his career in the United Arab Emirates and Syria, he has successfully overseen and delivered a diverse portfolio valued at approximately AED 5 billion, contributing deep technical expertise and leadership to the execution of complex developments.</p>
+        <div class="tct" style="margin-top:10px;font-size:11px;line-height:1.6;">
+          <strong style="display:block;color:#1c1c1c;margin-bottom:4px;font-size:10px;letter-spacing:1px;text-transform:uppercase;">Track Record</strong>
+          <span><strong>Pearl Bay Development, Reem Island</strong> – Plot C3, Sector RT3: 5 towers + 3 basements + G & UG + 7 podiums + 42/28 floors + roof + top roof. AED 1.4 billion, Radiant Properties, Maaish Investment & Projects Development LLC</span><br>
+          <span><strong>Marina Rise Tower, Reem Island</strong> – Plot C3, Sector RT2: 3 basements + G + 2 podiums + 24 floors + top roof. AED 145 million, Eshraq Properties, Al Sweidi & Shams Contracting Co LLC</span><br>
+          <span><strong>Najmat Abu Dhabi, Reem Island</strong> – Plot C19, Sector RR2: 3 basements + G + M + 23 floors + roof + top roof. AED 300 million, Reem Developer, Teejan Contracting LLC</span><br>
+          <span><strong>Burjeel Medical, Mohammad Bin Zayed City</strong> – Plot-P7, Sector Z-2: 244 beds + 10 operation theaters + 48 outpatient. AED 600 million, VPS Commodore Contracting Co LLC</span><br>
+          <span><strong>Al Hilal Bank Tower, Al Sowah Island</strong> – Plot CP-09: 6 basements + 3 service floors + 27 typ. floor + roof & top roof. AED 300 million, Al Hilal Bank, Al Faraa General Contracting Co LLC</span><br>
+          <span><strong>Lifeline Burjeel Hospital</strong> – Plot Ps2, Sector E-18/03: Basement + G + 6 floors + roof. AED 120 million, VPS, Al Faraa General Contracting Co LLC</span><br>
+          <span><strong>Fish, Vegetable, Meat Market and Shopping Mall</strong> – Plot R2, Sector E-32, Mushrif Mall: Basement + G + 3 floors + roof. AED 640 million, EMKE Group, Al Faraa General Contracting Co LLC</span><br>
+          <span><strong>Mazyad Mall</strong> – Plot C-1/Z-9, consisting of mall and four towers: Basement + G + 3 floors + 4 towers. AED 250 million, EMKE Group, Al Faraa General Contracting Co LLC</span><br>
+          <span><strong>21 Stories Tower</strong> – Airport Road: 1B + G + M + 21 floors. AED 83 million, Mr. Mohd Rasool Khoury, Commodore Co LLC</span>
+        </div>
+      </div>
+    </div>
+    <!-- img-022 = Mohamed Hassan Sayed (Projects Manager) -->
+    <div class="tc rv d1">
+      <div class="tcp"><img src="images/t_hassan.jpg" alt="Mohamed Hassan Sayed"></div>
+      <div class="tcb">
+        <div class="tcn">Mr. Mohamed Hassan Sayed</div><div class="tcr">Projects Manager</div>
+        <p class="tct">Mr. Mohamed Hassan Sayed brings over 20 years of experience in project and construction management, including 18 years delivering complex developments across the UAE. Throughout his career, he has held senior roles with leading contractors including Benz General Contracting, Al Hamra Construction, Pivot Engineering, and Al Ali Construction, overseeing high-profile residential, hospitality, and mixed-use projects. He is currently managing the delivery of The St. Regis Residences, Al Maryah Island, a landmark ultra-luxury development. Mohamed is recognised for his strong leadership on site, technical expertise, and ability to manage cost, quality, and programme performance across large-scale developments. His disciplined, results-driven approach ensures successful execution and client satisfaction.</p>
+        <div class="tct" style="margin-top:10px;font-size:11px;line-height:1.6;">
+          <strong style="display:block;color:#1c1c1c;margin-bottom:4px;font-size:10px;letter-spacing:1px;text-transform:uppercase;">Track Record</strong>
+          <span><strong>Al Hamra Green – 16 Buildings Project:</strong> Al Hamra Village Commercial and residential building IG + 2 M + 16,18,20 Floors + R| stage 1 & stage 2, AED 600 million, Al Hamra Real State Al Hamra Construction Development, Ras Al Khaimah</span><br>
+          <span><strong>Al-Naeem 4 – Commercial and Residential Twin Towers:</strong> 272 apartments |2B + G + 2M + 30 Floors + R|, twin towers, AED 200 million, HH Sheikh Ahmed Al Naeem, Al Ali Construction & Development LLC, Ras Al Khaimah</span><br>
+          <span><strong>Al Reeman Living – 5 Buildings Project:</strong> Al Shamkha, Abu Dhabi, Residential (6 buildings), AED 321 million, Al Dar Properties, Pivot Engineering & General Contracting</span><br>
+          <span><strong>Hilton Hotel Double Tree Apartment:</strong> Corniche 43 hotel apartments |2B + G + 2M + 20 Floors + R|, twin towers, AED 245 million, MR Properties, Al Ali Construction & Development LLC, Ras Al Khaimah</span><br>
+          <span><strong>250 Standalone Villas Project:</strong> Al Gurf, Abu Dhabi, 250 standalone villas, AED 500 million, Imkan Properties, Pivot Engineering & General Contracting</span>
+        </div>
+      </div>
+    </div>
+    <!-- img-020 = Mikhael Ilyas (Projects Manager) -->
+    <div class="tc rv d2">
+      <div class="tcp"><img src="images/t_mikhael.jpg" alt="Mikhael Ilyas"></div>
+      <div class="tcb">
+        <div class="tcn">Mr. Mikhael Ilyas</div><div class="tcr">Projects Manager</div>
+        <p class="tct">30+ years delivering large-scale residential, hospitality, commercial, and infrastructure developments across the UAE. Senior roles with Civilco, CCC, and RAPCO.</p>
+      </div>
+    </div>
+    <!-- img-021 = Mohannad Madani (Planning Manager) -->
+    <div class="tc rv d3">
+      <div class="tcp"><img src="images/t_madani.jpg" alt="Mohannad Madani"></div>
+      <div class="tcb">
+        <div class="tcn">Mr. Mohannad Madani</div><div class="tcr">Planning Manager</div>
+        <p class="tct">11+ years in project planning and controls. Previously with BESIX and Arab Contractors, contributing to projects valued over AED 2 billion. Expert in schedule integrity and delay analysis.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- EMPLOYEES & EQUIPMENT — PDF page 9 -->
+<section class="cap" id="capacity"><div class="cap-in">
+  <div class="rv">
+    <p class="slbd">Our Capacity</p>
+    <h2 class="h2d">OUR EMPLOYEES</h2>
+    <div class="en2">
+      <div class="en"><div class="n">30+</div><div class="l">Engineers</div></div>
+      <div class="en"><div class="n">400+</div><div class="l">Manpower</div></div>
+      <div class="en"><div class="n">40+</div><div class="l">Back Office</div></div>
+    </div>
+    <div class="eqt">EQUIPMENT &amp; MACHINERY</div>
+    <div class="eqg">
+      <div class="eqi"><span class="eqn">04</span><span class="eql">Tower Crane</span></div>
+      <div class="eqi"><span class="eqn">01</span><span class="eql">Passenger Bus (28-Seater)</span></div>
+      <div class="eqi"><span class="eqn">02</span><span class="eql">Air Compressors</span></div>
+      <div class="eqi"><span class="eqn">02</span><span class="eql">Wheel Loader</span></div>
+      <div class="eqi"><span class="eqn">02</span><span class="eql">Mixer</span></div>
+      <div class="eqi"><span class="eqn">01</span><span class="eql">3 Ton Tipper</span></div>
+      <div class="eqi"><span class="eqn">03</span><span class="eql">Generator 500/400 KVA</span></div>
+      <div class="eqi"><span class="eqn">02</span><span class="eql">Double Cabin Pickup</span></div>
+      <div class="eqi"><span class="eqn">04</span><span class="eql">Passenger Bus (71-Seater)</span></div>
+      <div class="eqi"><span class="eqn">02</span><span class="eql">3 Ton Pickup</span></div>
+      <div class="eqi"><span class="eqn">02</span><span class="eql">Passenger Hoist</span></div>
+      <div class="eqi"><span class="eqn">01</span><span class="eql">Excavator</span></div>
+      <div class="eqi"><span class="eqn">01</span><span class="eql">Passenger Bus (14-Seater)</span></div>
+      <div class="eqi"><span class="eqn">08</span><span class="eql">Saloon Car</span></div>
+    </div>
+  </div>
+  <!-- employees_site.jpg = PDF page 9 aerial construction photo -->
+  <div class="cap-img rv d2"><img src="images/employees_site.jpg" alt="Construction Site"></div>
+</div></section>
+
+<!-- CONTACT -->
+<section class="ct" id="contact"><div class="ct-in">
+  <h2 class="cth">LET'S BUILD<br>TOGETHER</h2>
+  <p class="cts">Ready to discuss your next project? Our team in Abu Dhabi is here to help.</p>
+  <div class="ctls">
+    <a href="tel:+97126733399" class="cl"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.23 2 2 0 012 .05h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>+971 2 673 3399</a>
+    <a href="mailto:info@benzcontracting.ae" class="cl"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>info@benzcontracting.ae</a>
+  </div>
+  <a href="mailto:info@benzcontracting.ae" class="bw">Send Us a Message</a>
+</div></section>
+<footer><div class="fi">
+  <div class="fl"><img src="images/logo.svg" alt="Benz" onerror="this.src='images/logo.png'"></div>
+  <span class="fc">© 2025 Benz General Contracting LLC. All rights reserved.</span>
+  <ul class="fn"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></footer>
+<script>
+var h=document.getElementById('hbg'),m=document.getElementById('mn');
+h.addEventListener('click',function(){this.classList.toggle('on');m.classList.toggle('on');});
+document.querySelectorAll('.mn a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('on');m.classList.remove('on');});});
+var ob=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting)x.target.classList.add('in');});},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){ob.observe(el);});
+window.addEventListener('scroll',function(){document.getElementById('nb').style.height=window.scrollY>60?'56px':'70px';});
+</script>
+</body>
+</html>
